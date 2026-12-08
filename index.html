@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ディズニーパークガイド | 2026.12.15</title>
+<meta name="description" content="東京ディズニーランド／シーのフード・レストラン・アトラクション・ショー情報をまとめた1日ガイド">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">D</span>
+      <div>
+        <h1>ディズニーパークガイド</h1>
+        <p class="brand-sub">2026年12月15日（火）の1日プラン用まとめ</p>
+      </div>
+    </div>
+    <a class="bookmark-link" href="#mybookmarks">★ マイメニュー <span id="bookmarkCount" class="badge">0</span></a>
+  </div>
+  <nav class="park-tabs" aria-label="パーク切り替え">
+    <button class="park-tab is-active" data-park="tdl">東京ディズニーランド</button>
+    <button class="park-tab" data-park="tds">東京ディズニーシー</button>
+  </nav>
+  <nav class="section-nav" aria-label="セクション">
+    <a href="#food">フード</a>
+    <a href="#restaurants">レストラン</a>
+    <a href="#attractions">アトラクション</a>
+    <a href="#shows">ショー・パレード</a>
+  </nav>
+</header>
+
+<main>
+  <!-- フード -->
+  <section id="food" class="section">
+    <div class="section-head">
+      <h2>フード一覧</h2>
+      <p class="section-note">気になるメニューは ★ でマイメニューに保存できます（この端末に保存されます）</p>
+    </div>
+    <div class="controls">
+      <input id="foodSearch" type="search" placeholder="メニュー名・店舗名で検索" aria-label="フード検索">
+      <div class="chip-row" id="foodFilters">
+        <button class="chip is-active" data-filter="all">すべて</button>
+        <button class="chip" data-filter="sweet">スウィーツ</button>
+        <button class="chip" data-filter="snack">スナック</button>
+        <button class="chip" data-filter="drink">ドリンク</button>
+        <button class="chip" data-filter="set">セット・食事</button>
+      </div>
+    </div>
+    <div id="foodGrid" class="food-grid"></div>
+    <p id="foodEmpty" class="empty" hidden>条件に合うメニューがありません</p>
+  </section>
+
+  <!-- マイブックマーク -->
+  <section id="mybookmarks" class="section">
+    <div class="section-head">
+      <h2>マイメニュー</h2>
+      <p class="section-note">★ を付けたメニューがここに集まります</p>
+    </div>
+    <div id="bookmarkList" class="bookmark-list"></div>
+    <p id="bookmarkEmpty" class="empty">まだ保存したメニューがありません</p>
+  </section>
+
+  <!-- レストラン -->
+  <section id="restaurants" class="section">
+    <div class="section-head">
+      <h2>レストラン情報</h2>
+      <p class="section-note">エリア・ジャンル・予算の目安つき</p>
+    </div>
+    <div id="restaurantList" class="card-list"></div>
+  </section>
+
+  <!-- アトラクション -->
+  <section id="attractions" class="section">
+    <div class="section-head">
+      <h2>アトラクション稼働状況</h2>
+      <p class="section-note">2026年12月15日時点の予定（休止情報は公式発表ベース）</p>
+    </div>
+    <h3 class="subhead"><span class="dot dot-open"></span>稼働中</h3>
+    <div id="attractionOpen" class="card-list"></div>
+    <h3 class="subhead"><span class="dot dot-closed"></span>休止中</h3>
+    <div id="attractionClosed" class="card-list"></div>
+  </section>
+
+  <!-- ショー・パレード -->
+  <section id="shows" class="section">
+    <div class="section-head">
+      <h2>ショー・パレード</h2>
+      <p class="section-note">2026年12月15日の公演スケジュール目安</p>
+    </div>
+    <div id="showList" class="timeline"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>このページは個人利用のガイドです。メニュー・価格・公演時間・休止情報は変更される場合があります。当日は東京ディズニーリゾート公式サイト／公式アプリで最新情報をご確認ください。</p>
+  <p class="footer-note">データ出典: 東京ディズニーリゾート公式サイト（2026年12月取得時点）</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
