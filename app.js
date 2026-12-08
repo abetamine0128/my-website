@@ -79,7 +79,7 @@
           '<div class="food-body">' +
             '<span class="tag">' + CAT_LABEL[f.cat] + "</span>" +
             '<div class="food-name">' + esc(f.name) + "</div>" +
-            '<div class="food-meta">' + esc(f.shop) + "｜" + esc(f.area) + "</div>" +
+            '<div class="food-meta">' + esc(f.shop) + (f.area ? "｜" + esc(f.area) : "") + "</div>" +
             '<div class="food-meta">' + esc(f.note) + "</div>" +
             '<div class="food-foot">' +
               '<span class="food-price">' + yen(f.price) + "</span>" +

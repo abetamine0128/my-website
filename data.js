@@ -1,20 +1,52 @@
 // ディズニーパークガイド データ
-// 価格・公演時間は目安です。当日は公式サイト／公式アプリでご確認ください。
+// フードは東京ディズニーリゾート公式サイトの「定番メニュー」「ディズニー・クリスマス スペシャルメニュー」
+// ページから取得した実際のメニュー名・価格・販売店舗です（取得日: 2026-12-08）。
+// 出典:
+//   ランド定番   https://www.tokyodisneyresort.jp/tdl/food/detail/15193845241/
+//   シー定番     https://www.tokyodisneyresort.jp/tds/food/detail/16613058751/
+//   ランドXmas   https://www.tokyodisneyresort.jp/tdl/food/detail/17881570281/
+// レストラン／アトラクション／ショーは目安情報です。当日は公式アプリでご確認ください。
 // img に画像URLを入れるとカードに写真が表示されます（空の場合はイラスト表示）。
 
 const PARK_DATA = {
   tdl: {
     foods: [
-      { id: "tdl-f1", name: "リトルグリーンまん", price: 400, shop: "プラズマ・レイズ・ダイナー ほか", area: "トゥモローランド", cat: "sweet", img: "", note: "カスタード・チョコ・ストロベリーの3種入り" },
-      { id: "tdl-f2", name: "ティポトルタ（チョコレート＆オレンジ）", price: 500, shop: "ビレッジペイストリー", area: "ファンタジーランド", cat: "snack", img: "", note: "スティック状のパイスナック" },
-      { id: "tdl-f3", name: "ミッキーワッフル", price: 800, shop: "グレートアメリカン・ワッフルカンパニー", area: "ワールドバザール", cat: "sweet", img: "", note: "メイプルソース付きの定番ワッフル" },
-      { id: "tdl-f4", name: "チュロス（シナモン）", price: 500, shop: "ペコスビル・カフェ ほか", area: "ウエスタンランド", cat: "snack", img: "", note: "食べ歩きの定番" },
-      { id: "tdl-f5", name: "ポップコーン（レギュラーボックス）", price: 400, shop: "ポップコーンワゴン", area: "パーク各所", cat: "snack", img: "", note: "フレーバーはワゴンごとに異なる" },
-      { id: "tdl-f6", name: "スモークターキーレッグ", price: 900, shop: "チャックワゴン", area: "ウエスタンランド", cat: "snack", img: "", note: "ボリューム満点のスモークチキン" },
-      { id: "tdl-f7", name: "ハングリーベアカレー", price: 1100, shop: "ハングリーベア・レストラン", area: "ウエスタンランド", cat: "set", img: "", note: "甘口で子どもにも人気のカレー" },
-      { id: "tdl-f8", name: "スペシャルセット（洋食）", price: 1980, shop: "クイーン・オブ・ハートのバンケットホール", area: "ファンタジーランド", cat: "set", img: "", note: "ハンバーグ中心の洋食セット（内容は時期により変動）" },
-      { id: "tdl-f9", name: "ミッキーアイスバー", price: 400, shop: "アイスクリームワゴン", area: "パーク各所", cat: "sweet", img: "", note: "トロピカルフルーツ味のアイス" },
-      { id: "tdl-f10", name: "ソフトドリンク（ペットボトル）", price: 250, shop: "自動販売機・ワゴン", area: "パーク各所", cat: "drink", img: "", note: "価格は種類により変動" }
+      { id: "tdl-f1", name: "リトルグリーンまん", price: 550, shop: "ソフトランディング／パン・ギャラクティック・ピザ・ポート／プラズマ・レイズ・ダイナー", area: "", cat: "sweet", img: "", note: "1カップ（3個入り）" },
+      { id: "tdl-f2", name: "ミッキーチュロス（シナモン）", price: 500, shop: "トゥモローランド・テラス", area: "", cat: "sweet", img: "", note: "1本" },
+      { id: "tdl-f3", name: "クレームブリュレ風チュロス", price: 600, shop: "キャンプ・ウッドチャック・キッチン／グランマ・サラのキッチン", area: "", cat: "sweet", img: "", note: "1本" },
+      { id: "tdl-f4", name: "マイクメロンパン（クリーム入り）", price: 500, shop: "スウィートハート・カフェ", area: "", cat: "sweet", img: "", note: "" },
+      { id: "tdl-f5", name: "スモークターキーレッグ", price: 1200, shop: "キャンプ・ウッドチャック・キッチン／カウボーイ・クックハウス", area: "", cat: "snack", img: "", note: "単品。ウッドチャックではセット ¥1,740もあり" },
+      { id: "tdl-f6", name: "テリヤキチキンレッグ", price: 800, shop: "スキッパーズ・ギャレー", area: "", cat: "snack", img: "", note: "" },
+      { id: "tdl-f7", name: "ベーコンとパイナップルのピザ", price: 550, shop: "キャプテンフックス・ギャレー", area: "", cat: "snack", img: "", note: "単品。ソフトドリンクセット ¥830" },
+      { id: "tdl-f8", name: "チキンとトマトのカルツォーネ", price: 800, shop: "パン・ギャラクティック・ピザ・ポート", area: "", cat: "snack", img: "", note: "単品。ソフトドリンクセット ¥1,080" },
+      { id: "tdl-f9", name: "ギョウザドッグ", price: 600, shop: "ボイラールーム・バイツ", area: "", cat: "snack", img: "", note: "1個" },
+      { id: "tdl-f10", name: "いなりソーセージドッグ", price: 600, shop: "プラザパビリオン・レストラン", area: "", cat: "snack", img: "", note: "2027年3月31日まで" },
+      { id: "tdl-f11", name: "チキンナゲット", price: 400, shop: "リフレッシュメントコーナー／トゥモローランド・テラス", area: "", cat: "snack", img: "", note: "" },
+      { id: "tdl-f12", name: "骨付きソーセージ", price: 400, shop: "ザ・ガゼーボ", area: "", cat: "snack", img: "", note: "1本" },
+      { id: "tdl-f13", name: "ミッキーワッフル、ホイップとメイプルソース", price: 800, shop: "グレートアメリカン・ワッフルカンパニー", area: "", cat: "sweet", img: "", note: "" },
+      { id: "tdl-f14", name: "ミッキーワッフル バニラアイスクリーム付き", price: 1000, shop: "グレートアメリカン・ワッフルカンパニー", area: "", cat: "sweet", img: "", note: "ホイップとメイプルソース" },
+      { id: "tdl-f15", name: "ミッキーワッフル チョコレートアイス付き", price: 1000, shop: "グレートアメリカン・ワッフルカンパニー", area: "", cat: "sweet", img: "", note: "ホイップとメイプルソース" },
+      { id: "tdl-f16", name: "スプリングロール（エッグ＆シュリンプ）", price: 380, shop: "ヒューイ・デューイ・ルーイのグッドタイム・カフェ／ミッキーのトレーラー", area: "", cat: "snack", img: "", note: "" },
+      { id: "tdl-f17", name: "ミッキーアイスバー（トロピカルフルーツ）", price: 400, shop: "フレッシュフルーツオアシス／アイスクリームワゴン", area: "", cat: "sweet", img: "", note: "" },
+      { id: "tdl-x1", name: "スペシャルセット", price: 5500, shop: "イーストサイド・カフェ", area: "", cat: "set", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x2", name: "スペシャルパスタセット", price: 3400, shop: "イーストサイド・カフェ", area: "", cat: "set", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x3", name: "パネットーネ、バニラマスカルポーネホイップとピスタチオ添え", price: 900, shop: "イーストサイド・カフェ", area: "", cat: "sweet", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x4", name: "ステーキプレート", price: 3780, shop: "センターストリート・コーヒーハウス", area: "", cat: "set", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x5", name: "スペシャルデザートセット", price: 2280, shop: "センターストリート・コーヒーハウス", area: "", cat: "sweet", img: "", note: "クリスマス限定（〜12/25）。14:00〜17:00限定" },
+      { id: "tdl-x6", name: "スペシャルコース", price: 9000, shop: "ブルーバイユー・レストラン", area: "", cat: "set", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x7", name: "スパークリングドリンク（乳酸菌飲料＆アプリコット）", price: 1200, shop: "ブルーバイユー・レストラン", area: "", cat: "drink", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x8", name: "ホリデーパーティーバケット", price: 2800, shop: "キャンプ・ウッドチャック・キッチン", area: "", cat: "snack", img: "", note: "クリスマス限定（〜12/25）。スモークチキンレッグ、チキンテンダー、フライドポテト入り" },
+      { id: "tdl-x9", name: "スペシャルサンデー（チョコレートソフトクリーム＆チュロス）", price: 900, shop: "アイスクリームコーン／ラケッティのラクーンサルーン", area: "", cat: "sweet", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x10", name: "チョコレートチュロス", price: 600, shop: "パークサイドワゴン ほか", area: "", cat: "sweet", img: "", note: "クリスマス限定（店舗により〜12/25または〜2027/3/31）。1本" },
+      { id: "tdl-x11", name: "スペシャルチョコドーナツ", price: 600, shop: "フードワゴン（トゥモローランド側）ほか", area: "", cat: "sweet", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x12", name: "チャンククッキー（シュトーレン風）", price: 700, shop: "フードブース（アドベンチャーランド側）", area: "", cat: "sweet", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x13", name: "シェパーズパイ", price: 900, shop: "フードブース（アドベンチャーランド側）", area: "", cat: "snack", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x14", name: "チーズクリームプレッツェル", price: 600, shop: "フードワゴン（アドベンチャーランド側）ほか", area: "", cat: "snack", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x15", name: "ドーナツセット（ストロベリー、チョコ、チョコホイップ＆ストロベリー）", price: 700, shop: "フードブース（トゥモローランド側）", area: "", cat: "sweet", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x16", name: "あんコーヒー（あずき＆ホイップ）", price: 750, shop: "トゥモローランド・テラス", area: "", cat: "drink", img: "", note: "クリスマス限定（〜2027/3/31）" },
+      { id: "tdl-x17", name: "アイスラズベリーカフェモカ", price: 880, shop: "カフェ・オーリンズ", area: "", cat: "drink", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x18", name: "スペシャルドリンク（苺ミルク）", price: 750, shop: "リフレッシュメントコーナー ほか", area: "", cat: "drink", img: "", note: "クリスマス限定（〜12/25）" },
+      { id: "tdl-x19", name: "ホットゆず抹茶ドリンク", price: 750, shop: "ザ・ガゼーボ ほか", area: "", cat: "drink", img: "", note: "クリスマス限定（〜12/25）" }
     ],
     restaurants: [
       { name: "クイーン・オブ・ハートのバンケットホール", area: "ファンタジーランド", genre: "洋食", budget: "¥1,200〜¥2,600", ps: false, mo: false, note: "『ふしぎの国のアリス』の世界観のレストラン" },
@@ -48,16 +80,20 @@ const PARK_DATA = {
 
   tds: {
     foods: [
-      { id: "tds-f1", name: "うきわまん（エビ）", price: 600, shop: "シーサイドスナック", area: "ポートディスカバリー", cat: "snack", img: "", note: "ミッキーの浮き輪型の中華まん" },
-      { id: "tds-f2", name: "餃子ドッグ", price: 600, shop: "ノーチラスギャレー", area: "ミステリアスアイランド", cat: "snack", img: "", note: "大きな餃子を挟んだドッグ" },
-      { id: "tds-f3", name: "スパイシースモークチキンレッグ", price: 900, shop: "ロストリバークックハウス", area: "ロストリバーデルタ", cat: "snack", img: "", note: "スパイスの効いたスモークチキン" },
-      { id: "tds-f4", name: "ユカタンソーセージドッグ", price: 600, shop: "ユカタン・ベースキャンプ・グリル", area: "ロストリバーデルタ", cat: "snack", img: "", note: "ジューシーなソーセージのホットドッグ" },
-      { id: "tds-f5", name: "チュロス（ミッキー型・シナモン）", price: 500, shop: "ワゴン各所", area: "パーク各所", cat: "snack", img: "", note: "フレーバーは店舗により異なる" },
-      { id: "tds-f6", name: "ポップコーン（ガーリックシュリンプ味）", price: 400, shop: "ポップコーンワゴン", area: "パーク各所", cat: "snack", img: "", note: "シー限定フレーバーがある" },
-      { id: "tds-f7", name: "パスタセット", price: 1900, shop: "カフェ・ポルトフィーノ", area: "メディテレーニアンハーバー", cat: "set", img: "", note: "ハーバーを望むテラス席あり" },
-      { id: "tds-f8", name: "スペシャルセット（中華）", price: 1980, shop: "ヴォルケイニア・レストラン", area: "ミステリアスアイランド", cat: "set", img: "", note: "麻婆豆腐などの中華セット（内容は時期により変動）" },
-      { id: "tds-f9", name: "ティラミス風アイス", price: 450, shop: "ゴンドリエ・スナック", area: "メディテレーニアンハーバー", cat: "sweet", img: "", note: "イタリアンなスウィーツ" },
-      { id: "tds-f10", name: "ソフトドリンク（ペットボトル）", price: 250, shop: "自動販売機・ワゴン", area: "パーク各所", cat: "drink", img: "", note: "価格は種類により変動" }
+      { id: "tds-f1", name: "リトルグリーンまん", price: 550, shop: "ザンビーニ・ブラザーズ・リストランテ／ニューヨーク・デリ／ユカタン・ベースキャンプ・グリル", area: "", cat: "sweet", img: "", note: "1カップ（3個入り）" },
+      { id: "tds-f2", name: "ミッキーチュロス（クッキー＆クリーム）", price: 650, shop: "ザンビーニ・ブラザーズ・リストランテ", area: "", cat: "sweet", img: "", note: "1本。2027年4月11日まで" },
+      { id: "tds-f3", name: "ミッキーチュロス（シナモン）", price: 500, shop: "ハイタイド・トリート／ミゲルズ・エルドラド・キャンティーナ", area: "", cat: "sweet", img: "", note: "1本" },
+      { id: "tds-f4", name: "クレームブリュレ風チュロス", price: 600, shop: "ベイサイド・テイクアウト", area: "", cat: "sweet", img: "", note: "1本" },
+      { id: "tds-f5", name: "デミグラス・チュロス（ポテト）", price: 500, shop: "リフレッシュメント・ステーション", area: "", cat: "snack", img: "", note: "1本" },
+      { id: "tds-f6", name: "マイクメロンパン（クリーム入り）", price: 500, shop: "マンマ・ビスコッティーズ・ベーカリー", area: "", cat: "sweet", img: "", note: "" },
+      { id: "tds-f7", name: "ギョウザドッグ", price: 600, shop: "ノーチラスギャレー", area: "", cat: "snack", img: "", note: "1個" },
+      { id: "tds-f8", name: "ユカタンソーセージドッグ", price: 600, shop: "エクスペディション・イート", area: "", cat: "snack", img: "", note: "1本" },
+      { id: "tds-f9", name: "スモークターキーレッグ", price: 1200, shop: "リフレスコス", area: "", cat: "snack", img: "", note: "1個" },
+      { id: "tds-f10", name: "ブラックペッパーてりやきチキンロール", price: 600, shop: "ウォーターサイドテラス", area: "", cat: "snack", img: "", note: "1個" },
+      { id: "tds-f11", name: "ソーセージとミートソースのピザ", price: 950, shop: "セバスチャンのカリプソキッチン", area: "", cat: "snack", img: "", note: "単品。セット ¥1,490" },
+      { id: "tds-f12", name: "骨付きソーセージ", price: 400, shop: "バーナクル・ビルズ／ユカタン・ベースキャンプ・グリル（テイクアウトカウンター）", area: "", cat: "snack", img: "", note: "1本" },
+      { id: "tds-f13", name: "チキンナゲット", price: 400, shop: "ケープコッド・クックオフ", area: "", cat: "snack", img: "", note: "" },
+      { id: "tds-f14", name: "スペシャルうきわまん（エビ＆さつまいも）", price: 900, shop: "シーサイドスナック", area: "ポートディスカバリー", cat: "snack", img: "", note: "25周年バージョン（2027年4月11日まで）。期間中、通常のうきわまんは販売休止" }
     ],
     restaurants: [
       { name: "カフェ・ポルトフィーノ", area: "メディテレーニアンハーバー", genre: "イタリアン", budget: "¥1,400〜¥2,200", ps: false, mo: true, note: "ハーバー沿いの開放的なレストラン" },
